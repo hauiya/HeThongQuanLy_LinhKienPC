@@ -1,9 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using PCManagement.Application.Catalog.Abstractions;
 using PCManagement.Application.Common.Abstractions;
+using PCManagement.Application.Import.Abstractions;
+using PCManagement.Infrastructure.Import;
 using PCManagement.Infrastructure.Persistence;
 using PCManagement.Infrastructure.Repositories;
+using PCManagement.Infrastructure.Repositories.Catalog;
+using PCManagement.Infrastructure.Repositories.Import;
+using PCManagement.Infrastructure.Storage;
 
 namespace PCManagement.Infrastructure;
 
@@ -24,9 +30,13 @@ public static class DependencyInjection
         services.AddTransient(typeof(IRepository<>), typeof(Repository<>));
 
         // ---- Catalog (CAT) ----
-        // services.AddTransient<ILinhKienRepository, LinhKienRepository>();
+        services.AddTransient<ILinhKienRepository, LinhKienRepository>();
+        services.AddSingleton<IImageStorage, ImageStorageService>();
         // ---- Import (IMP) ----
-        // services.AddSingleton<IFileReader, ExcelFileReader>(); ...
+        services.AddSingleton<IFileReader, ExcelFileReader>();
+        services.AddSingleton<IFileReader, XlsFileReader>();
+        services.AddSingleton<IFileReader, CsvFileReader>();
+        services.AddTransient<IImportRepository, ImportRepository>();
         // ---- Quotation (QUO) ----
         // services.AddTransient<IPdfExporter, QuestPdfBaoGiaExporter>(); ...
         // ---- Settings (UI) ----
